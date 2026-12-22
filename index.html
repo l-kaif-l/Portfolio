@@ -30,454 +30,334 @@
   --soft: #69495b;     /* quieter text */
   --tint: #f5f0f3;
   --rule: #d9ccd4;
-  --yellow: #ffd23a;   /* one meaning everywhere: look here */
+  --yellow: #ffd23a;
   --shade: #f2b90f;
+  --gutter: max(20px, 5vw, (100vw - 1240px) / 2);
   --font: "Site", "Segoe UI", system-ui, sans-serif;
   --mono: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace;
 }
 
 *, ::before, ::after { box-sizing: border-box; min-width: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 32px; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scroll-padding-top: 92px; -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: #fff; color: var(--ink); font: 18px/1.5 var(--font); overflow-x: clip; }
 h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
-h1, h2, h3 { line-height: 1.12; text-wrap: balance; letter-spacing: -.015em; }
-h2 { font-size: clamp(28px, 2.8vw, 40px); }
-h3 { font-size: 21px; line-height: 1.25; }
-a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1.5px; }
+h1, h2, h3 { line-height: 1.15; letter-spacing: -.015em; text-wrap: balance; }
+h2 { font-size: clamp(27px, 2.6vw, 36px); }
+h3 { font-size: 20px; line-height: 1.3; }
+a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1.5px; }
 a:hover { text-decoration-thickness: 3px; }
-mark { background: var(--yellow); color: var(--ink); padding: .05em .22em; margin-inline: -.04em; font-weight: 650; white-space: nowrap; }
-:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+mark { background: var(--yellow); color: var(--ink); padding: .04em .2em; margin-inline: -.03em; font-weight: 650; white-space: nowrap; }
 button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 .quiet { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .skip { position: absolute; left: 16px; top: -90px; z-index: 9; padding: 12px 18px; background: var(--ink); color: #fff; }
 .skip:focus { top: 16px; }
-.button { display: inline-flex; align-items: center; justify-content: center; gap: .3em; min-height: 48px; padding: 0 22px; border: 0; background: var(--ink); color: #fff; font-weight: 650; text-decoration: none; }
+.button { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border: 2px solid var(--ink); background: var(--ink); color: #fff; font-weight: 650; text-decoration: none; }
 .button:hover { background: #46283a; }
-[data-copy] { min-height: 32px; padding: 0 10px; border: 1.5px solid currentColor; background: none; font-size: 15px; font-weight: 600; }
-[data-copy]:hover { background: var(--ink); color: #fff; }
 
-/* Who I am and how to reach me. Top band on small screens, fixed side panel on large ones. */
-.rail { background: var(--yellow); display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; padding: 18px 0 0 20px; }
-.who { grid-column: 1; padding-bottom: 12px; }
-h1 { font-size: clamp(40px, 11.4vw, 84px); font-weight: 750; line-height: .92; letter-spacing: -.035em; }
-h1 span { display: block; }
-.role { margin-top: 10px; font-weight: 700; font-size: 18px; line-height: 1.25; }
-.place { margin-top: 3px; font-size: 16px; line-height: 1.35; text-wrap: balance; }
-.portrait { grid-column: 2; grid-row: 1 / span 2; align-self: end; display: block; width: clamp(120px, 42vw, 340px); height: auto; filter: drop-shadow(-12px 0 0 var(--shade)); }
-.sections, .short { display: none; }
-.actions a { font-weight: 600; }
+/* Always in view: name, menu, resume */
+.bar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 0 clamp(16px, 2.6vw, 36px); padding: 12px var(--gutter); background: var(--yellow); }
+.bar h1 { margin-right: auto; font-size: clamp(22px, 2.3vw, 30px); font-weight: 800; letter-spacing: -.025em; white-space: nowrap; }
+.bar nav { display: flex; gap: inherit; font-weight: 600; }
+.bar nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+.bar nav a:hover { text-decoration: underline; }
+.bar nav [aria-current] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .35em; }
 
-main { padding: 0 clamp(20px, 5vw, 64px) 72px; }
-main > section { padding-top: clamp(48px, 7vw, 96px); }
-main > section:first-child { padding-top: clamp(16px, 4vw, 56px); }
+/* First screen */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; padding: 10px var(--gutter) 0; background: var(--yellow); }
+.role { grid-column: 1 / -1; font-size: 18px; font-weight: 650; }
+.statement { grid-column: 1 / -1; margin-top: 8px; font-size: clamp(22px, 7vw, 40px); font-weight: 750; line-height: 1.07; letter-spacing: -.03em; text-wrap: balance; }
+.side { align-self: center; padding: 10px 0 12px; }
+.place { font-size: 16px; line-height: 1.4; text-wrap: balance; }
+.reach { margin-top: 4px; font-weight: 650; }
+.reach a { display: inline-flex; align-items: center; min-height: 34px; }
+.portrait { display: block; align-self: end; width: clamp(110px, 66vw - 94px, 240px); height: auto; filter: drop-shadow(-12px 0 0 var(--shade)); }
 
-/* First screen: what I build, proof it works */
-.statement { max-width: 21em; font-size: clamp(25px, 4.2vw, 44px); font-weight: 650; line-height: 1.12; letter-spacing: -.022em; text-wrap: balance; }
-.heads, .glance a { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); column-gap: 20px; }
-.heads { margin-top: clamp(14px, 3vw, 40px); padding-bottom: 6px; color: var(--soft); font-size: 17px; font-weight: 600; letter-spacing: 0; }
-.glance { border-bottom: 2px solid var(--ink); }
-.glance a { padding: 10px 0 9px; border-top: 2px solid var(--ink); text-decoration: none; }
-.glance b { display: block; font-size: clamp(18px, 2vw, 27px); font-weight: 650; line-height: 1.2; letter-spacing: -.01em; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .18em; }
-.glance a:hover b { text-decoration-thickness: 3px; }
-.what span { display: none; }
-.proof { line-height: 1.35; font-size: 16px; }
-.proof mark { display: table; margin: 0 0 4px; padding: .06em .2em .08em; font-size: clamp(25px, 3.4vw, 50px); font-weight: 750; line-height: 1.02; letter-spacing: -.02em; }
-.jump { display: flex; flex-wrap: wrap; gap: 0 20px; margin-top: 8px; font-size: 16px; font-weight: 600; }
-.jump a { display: inline-flex; align-items: center; min-height: 44px; }
-#work > h2:not(.heads) { margin-top: clamp(48px, 6vw, 84px); }
-.note { margin-top: 8px; color: var(--soft); }
+.proofs { padding: 6px var(--gutter) 0; }
+.proofs a { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 10px; padding: 12px 0 14px; text-decoration: none; }
+.proofs li + li { border-top: 1.5px solid var(--rule); }
+.proofs b { flex: 0 0 100%; font-weight: 650; line-height: 1.25; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .22em; }
+.proofs a:hover b { text-decoration-thickness: 3px; }
+.proofs mark { margin: 0; padding: .05em .18em .07em; font-size: 26px; font-weight: 800; line-height: 1.04; letter-spacing: -.02em; }
+.proofs a span { flex: 1; font-size: 16px; line-height: 1.35; }
 
-/* Projects: the picture on top, the words under it, in the same three columns */
-.project { container-type: inline-size; padding-top: clamp(36px, 4vw, 52px); }
-.project h3 { font-size: clamp(23px, 2.2vw, 30px); }
-.title { margin-bottom: 16px; color: var(--soft); }
-.title h3 { color: var(--ink); }
-.title .stack { font-size: 17px; }
-.strip > div { position: relative; padding: 20px 22px 26px; line-height: 1.42; }
-.in { background: var(--tint); --from: var(--tint); }
+/* One grid for everything below: title on the left, content on the right */
+.part { margin-top: clamp(60px, 8vw, 116px); padding-inline: var(--gutter); }
+.part > h2 + * { margin-top: 20px; }
+.note { color: var(--soft); }
+.title .note { margin-top: 6px; }
+.project { margin-top: clamp(44px, 6vw, 84px); }
+.about h3 { font-size: clamp(23px, 2.2vw, 30px); line-height: 1.15; }
+.about p { margin-top: 12px; }
+.about .stack { color: var(--soft); font-size: 16px; }
+
+/* What goes in, what happens, what comes out: one thing in each panel */
+.strip { margin-top: 22px; }
+.strip > div { position: relative; display: grid; gap: 14px; padding: 18px 22px 24px; }
+.strip > div + div { padding-top: 26px; }
+.strip > div + div::before { content: ""; position: absolute; left: 22px; top: -1px; width: 26px; height: 13px; background: var(--tint); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.strip > .out::before { background: var(--ink); }
+.in { background: var(--tint); }
 .inside { background: var(--ink); color: #fff; }
 .out { background: var(--yellow); }
-.strip > div + div::before { content: ""; position: absolute; left: 22px; top: -1px; width: 28px; height: 14px; background: var(--tint); clip-path: polygon(0 0, 100% 0, 50% 100%); }
-.strip > .out::before { background: var(--ink); }
-.strip > div + div { padding-top: 32px; }
-.label { margin-bottom: 14px; font-weight: 750; font-size: 19px; line-height: 1.25; text-wrap: balance; }
-
-.chat { position: relative; margin-bottom: 10px; padding: 14px 16px; background: #fff; border: 2px solid var(--ink); font-size: 20px; line-height: 1.32; }
+.label { font-size: 16px; font-weight: 650; }
+.chat { position: relative; margin-bottom: 10px; padding: 14px 16px; border: 2px solid var(--ink); background: #fff; font-size: 20px; line-height: 1.3; }
 .chat::after { content: ""; position: absolute; left: 20px; bottom: -11px; width: 18px; height: 18px; background: #fff; border: solid var(--ink); border-width: 0 2px 2px 0; transform: skewX(20deg) rotate(45deg); }
-.page { padding: 18px 26px 22px 18px; background: linear-gradient(225deg, var(--rule) 15px, #fff 15.5px); font-size: 17px; line-height: 1.6; }
-.captions { line-height: 1.75; }
-.captions + .captions { margin-top: 10px; }
-.captions span { background: var(--ink); color: #fff; padding: .18em .5em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-
-.steps { counter-reset: step; display: grid; gap: 14px; }
-.steps > li { position: relative; padding-left: 30px; counter-increment: step; }
-.steps > li::before { content: counter(step); position: absolute; left: 0; font-weight: 700; color: var(--yellow); }
-.eg, code { display: block; margin-top: 6px; color: #e9dde4; font-size: 16px; }
-code { font: 14px/1.7 var(--mono); white-space: pre-wrap; }
-del { opacity: .75; }
-
-.line li { position: relative; padding: 0 0 14px 28px; }
-.line li:last-child { padding-bottom: 0; }
-.line li::before { content: ""; position: absolute; left: 6px; top: 14px; bottom: -8px; width: 3px; background: currentColor; }
-.line li:last-child::before { display: none; }
-.line li::after { content: ""; position: absolute; left: 0; top: 6px; width: 15px; height: 15px; background: #fff; border: 3px solid currentColor; border-radius: 50%; }
-.inside .line li { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; }
-.line em { font-style: normal; font-weight: 650; }
+.page { padding: 18px 24px 20px 18px; background: linear-gradient(225deg, var(--rule) 15px, #fff 15.5px); line-height: 1.5; }
+.caption span { padding: .2em .5em; background: var(--ink); color: #fff; font-size: 20px; line-height: 1.75; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+code { font: 16px/1.75 var(--mono); white-space: pre-wrap; }
+del { opacity: .7; }
+.answers li { padding: 8px 0; border-top: 2px solid var(--ink); font-size: 20px; font-weight: 650; }
+.answers li:last-child { border-bottom: 2px solid var(--ink); }
+.ask { font-size: 23px; font-weight: 700; line-height: 1.25; }
+.steps li { position: relative; display: flex; justify-content: space-between; padding: 0 0 11px 28px; font-size: 19px; line-height: 1.4; }
+.steps li:last-child { padding-bottom: 0; }
+.steps li::before { content: ""; position: absolute; left: 6px; top: 14px; bottom: -8px; width: 3px; background: currentColor; }
+.steps li:last-child::before { display: none; }
+.steps li::after { content: ""; position: absolute; left: 0; top: 6px; width: 15px; height: 15px; border: 3px solid currentColor; border-radius: 50%; background: #fff; }
+.steps em { font-style: normal; font-size: 16px; }
 .cut s, .cut em { color: #c9b3c0; }
 .auto em { color: var(--yellow); }
 .inside .cut::after { background: var(--ink); border-color: #c9b3c0; }
 .inside .auto::after { background: var(--yellow); }
-
-.table li { padding: 7px 0; border-top: 2px solid var(--ink); font-weight: 650; }
-.table { margin-top: 12px; border-bottom: 2px solid var(--ink); }
-.ask { display: grid; gap: 14px; font-size: 20px; font-weight: 650; line-height: 1.28; }
-.ask li + li { padding-top: 14px; border-top: 2px solid var(--ink); }
-.dial { display: block; width: 168px; height: 168px; margin: 4px auto 0; }
+.out .steps { font-weight: 650; }
+.dial { display: block; justify-self: center; width: 150px; height: 150px; }
 .dial path { fill: none; stroke: var(--yellow); stroke-width: 9; }
-.dial text { fill: #fff; font-family: var(--font); font-weight: 750; text-anchor: middle; }
-.dial text { font-size: 56px; }
+.dial text { fill: #fff; font-family: var(--font); font-size: 56px; font-weight: 750; text-anchor: middle; }
 .dial .unit { font-size: 20px; font-weight: 600; }
 
-.tell { display: grid; gap: 16px; margin-top: 20px; }
-.tell dt { font-weight: 700; }
-
-details { margin-top: 20px; }
-summary { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 650; cursor: pointer; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .2em; list-style: none; }
+details { margin-top: 14px; }
+summary { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding-left: 36px; font-weight: 650; cursor: pointer; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .22em; list-style: none; }
 summary::-webkit-details-marker { display: none; }
-summary::before { content: "+"; display: grid; place-items: center; width: 26px; height: 26px; background: var(--ink); color: #fff; font-size: 21px; line-height: 1; }
+summary::before { content: "+"; position: absolute; left: 0; display: grid; place-items: center; width: 26px; height: 26px; background: var(--ink); color: #fff; font-size: 21px; line-height: 1; }
 [open] > summary::before { content: "\2212"; }
 summary:hover { text-decoration-thickness: 3px; }
-.build { display: grid; gap: 24px 48px; padding: 16px 0 8px; }
-.flow { display: block; width: 100%; max-width: 360px; height: auto; }
+.story { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 28px 48px; align-items: center; padding: 16px 0 8px; }
+.story dt { font-weight: 700; }
+.story dd + dt { margin-top: 16px; }
+.flow { display: block; width: 100%; max-width: 336px; height: auto; }
 .flow path { fill: none; stroke: var(--ink); stroke-width: 2.5; }
 .flow rect { fill: #fff; stroke: var(--ink); stroke-width: 2; }
 .flow .key { fill: var(--yellow); }
 .flow text { fill: var(--ink); font: 600 16px var(--font); text-anchor: middle; }
 
-/* Mid width: headings on the left, content on the right */
-@container (min-width: 480px) and (max-width: 759px) {
-  .strip > div { display: grid; grid-template-columns: 170px minmax(0, 1fr); column-gap: 24px; }
-  .strip > div > * { grid-column: 2; }
-  .strip > div > .label { grid-area: 1 / 1 / span 4; }
-  .strip .dial { margin-left: 0; }
-  .tell > div { display: grid; grid-template-columns: 192px minmax(0, 1fr); column-gap: 24px; }
-}
-@container (min-width: 760px) {
-  .title { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 32px; }
-  .title h3 { grid-column: 1 / -1; }
-  .strip, .tell { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr); }
-  .strip { display: grid; }
-  .strip > div, .strip > div + div { padding: 24px 26px 30px; }
-  .strip > div + div::before { left: -1px; top: 24px; width: 14px; height: 28px; clip-path: polygon(0 0, 100% 50%, 0 100%); }
-  .strip > div + div { padding-left: 32px; }
-  .tell { gap: 0; }
-  .tell > div { padding-right: 28px; }
-  .build { grid-template-columns: 340px minmax(0, 1fr); align-items: center; }
-}
-
-/* Everything below the projects shares one two-column pattern */
-.rows { margin-top: 24px; border-bottom: 1.5px solid var(--rule); }
-.rows > * { display: grid; gap: 2px 32px; padding: 18px 0 20px; border-top: 1.5px solid var(--rule); }
+.rows > * { display: grid; gap: 2px 32px; padding: 18px 0; }
+.rows > * + * { border-top: 1.5px solid var(--rule); }
 .when { color: var(--soft); }
 .rows dt { font-weight: 700; }
-.rows h3 + p, .rows h3 + ul { margin-top: 6px; }
-.rows p a { padding-block: 5px; }
+.rows h3 + p, .rows h3 + ul { margin-top: 4px; }
+.rows p a { padding-block: 5px; white-space: nowrap; }
 .points li { position: relative; padding-left: 20px; }
 .points li + li { margin-top: 6px; }
-.points li::before { content: ""; position: absolute; left: 0; top: .62em; width: 8px; height: 3px; background: currentColor; }
+.points li::before { content: ""; position: absolute; left: 0; top: .66em; width: 8px; height: 3px; background: currentColor; }
 
-.address { margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; font-size: clamp(20px, 2.5vw, 32px); font-weight: 650; overflow-wrap: anywhere; }
-.address [data-copy] { min-height: 44px; padding: 0 16px; font-size: 17px; }
-.also { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: 8px; font-weight: 600; }
+.contact { padding-block: clamp(44px, 5vw, 72px); background: var(--yellow); }
+.address { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; font-size: clamp(20px, 2.6vw, 34px); font-weight: 700; letter-spacing: -.01em; }
+.address button { min-height: 44px; padding: 0 16px; border: 2px solid var(--ink); background: none; font-size: 17px; font-weight: 650; letter-spacing: 0; }
+.address button:hover { background: var(--ink); color: #fff; }
+.also { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: 10px; font-weight: 600; }
 .also a { display: inline-flex; align-items: center; min-height: 44px; }
-#contact details { margin-top: 8px; }
 form { display: grid; gap: 16px; max-width: 520px; padding-top: 12px; }
 label { display: grid; gap: 6px; font-weight: 600; }
 input, textarea { width: 100%; min-height: 48px; padding: 10px 12px; border: 2px solid var(--ink); border-radius: 0; background: #fff; color: var(--ink); font: 400 18px/1.4 var(--font); }
 form .button { justify-self: start; }
 
-/* Phones: contact stays in thumb reach */
-@media (max-width: 699px) and (min-height: 480px) {
-  html { scroll-padding-bottom: 80px; }
+/* Phones: the bar keeps only Contact and Resume */
+@media (max-width: 699px) {
   body { font-size: 17px; }
-  .table { display: flex; border-top: 2px solid var(--ink); }
-  .table li { flex: 1; border: 0; }
-  body { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
-  .actions { position: fixed; inset: auto 0 0; z-index: 5; display: grid; grid-template-columns: 1.15fr 1fr 1.1fr 1fr; gap: 6px; padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); background: var(--ink); color: #fff; }
-  .actions a { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; padding: 0; text-decoration: none; font-size: 17px; }
-  .actions .button { background: var(--yellow); color: var(--ink); }
-  .actions .button span, .actions .long, .actions .extra, .actions [data-copy] { display: none; }
-  .actions .short { display: inline; }
-  .actions :focus-visible { outline-color: var(--yellow); outline-offset: -4px; }
-  .actions .button:focus-visible { outline-color: var(--ink); }
+  html { scroll-padding-top: 80px; }
+  .bar { padding-block: 8px; }
+  .bar nav a:not([href="#contact"]) { display: none; }
+  .reach li { display: block; }
+  .address { font-size: min(5.8vw, 24px); }
 }
-/* Contact row inside the band, wherever it is not a bar */
-@media (min-width: 700px), (max-height: 479px) {
-  .actions { grid-column: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 22px; padding-bottom: 28px; }
-  .actions a:not(.button) { display: inline-flex; align-items: center; min-height: 44px; }
-  .mail { display: flex; align-items: center; gap: 10px; }
-}
+@media (max-width: 359px) { .bar nav { display: none; } }
 @media (min-width: 700px) {
-  .rail { padding: 36px 0 0 clamp(20px, 5vw, 64px); }
-  .role { font-size: 20px; }
-  .place { font-size: 17px; }
-  .portrait { width: 300px; }
-  .heads, .glance a { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); column-gap: 40px; }
-  .glance a { padding: 20px 0; }
-  .what span { display: block; margin-top: 6px; max-width: 27em; }
-  .proof { font-size: 18px; }
-  .rows > * { grid-template-columns: 200px minmax(0, 1fr); padding: 22px 0 24px; }
+  .hero { grid-template-rows: auto auto 1fr; column-gap: 48px; padding-top: clamp(10px, min(2vw, 3.4vh), 32px); }
+  .hero > * { grid-column: 1; }
+  .statement { font-size: clamp(30px, min(4.1vw, 8.4vh), 60px); }
+  .role { font-size: 21px; }
+  .place { font-size: 18px; }
+  .side { align-self: start; padding: 16px 0 clamp(20px, min(2.6vw, 4.4vh), 40px); }
+  .reach { display: flex; align-items: center; gap: 24px; margin-top: 12px; }
+  .reach a { min-height: 44px; }
+  .portrait { grid-column: 2; grid-row: 1 / span 3; width: clamp(240px, 26vw, 360px); }
+  .proofs { padding-top: clamp(24px, min(2.8vw, 5vh), 44px); }
+  .proofs ul { display: grid; grid-template: auto auto auto / repeat(3, minmax(0, 1fr)); column-gap: clamp(24px, 4vw, 60px); }
+  .proofs li + li { border: 0; }
+  .proofs li, .proofs a { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; }
+  .proofs a { padding: 0; }
+  .proofs b { font-size: clamp(16px, 1.6vw, 22px); }
+  .proofs mark { justify-self: start; margin: 12px 0 8px; font-size: clamp(36px, min(4vw, 8vh), 58px); }
+  .proofs a span { font-size: 18px; }
+  .strip { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr) minmax(0, 1fr); }
+  .strip > div, .strip > div + div { grid-template-rows: auto 1fr; align-items: center; min-height: 270px; padding: 20px 24px 26px; }
+  .strip > div + div { padding-left: 32px; }
+  .strip > div + div::before { left: -1px; top: 50%; width: 13px; height: 26px; margin-top: -13px; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+  .rows > * { grid-template-columns: 190px minmax(0, 1fr); }
 }
-
-/* Phones held sideways: a shorter band */
-@media (min-width: 640px) and (max-height: 479px) {
-  .rail { padding-top: 18px; }
-  h1 { font-size: 48px; }
-  h1 span { display: inline; }
-  .portrait { width: 210px; }
-  .actions { padding-bottom: 14px; }
+@media (min-width: 700px) and (max-width: 1059px) { .proofs ul { grid-template-columns: repeat(3, auto); justify-content: space-between; } }
+@media (min-width: 700px) and (max-width: 859px) { .bar nav [href="#skills"] { display: none; } }
+@media (min-width: 1060px) {
+  .part, .project { display: grid; grid-template-columns: minmax(0, 330px) minmax(0, 1fr); column-gap: 64px; }
+  .part > h2 + * { margin-top: 0; }
+  .work { display: block; }
+  .work > .title { display: grid; grid-template-columns: minmax(0, 330px) minmax(0, 1fr); column-gap: 64px; align-items: baseline; }
+  .rows > :first-child { padding-top: 4px; }
+  .project .strip { margin-top: 0; }
+  .project details { grid-column: 2; }
 }
+@media print { .bar { position: static; } .bar nav { display: none; } }
 
-/* Laptops and up: the band becomes a side panel that never scrolls away */
-@media (min-width: 1000px) {
-  body { display: grid; grid-template-columns: clamp(348px, 26vw, 460px) minmax(0, 1fr); align-items: start; }
-  .rail { position: sticky; top: 0; height: 100vh; height: 100dvh; overflow: hidden auto; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr); column-gap: 0; padding: clamp(24px, 4.5vh, 44px) 0 0 32px; }
-  .who, .actions { grid-column: 1 / -1; padding-right: 16px; }
-  h1 { font-size: clamp(68px, 6vw, 112px); }
-  .actions { gap: 2px 20px; padding-bottom: 20px; font-size: 17px; }
-  .resume, .mail { flex-basis: 100%; }
-  .resume { margin-bottom: 6px; }
-  .mail { font-size: 16px; gap: 9px; }
-  .mail button { padding: 0 8px; font-size: 14px; }
-  .actions a:not(.button) { min-height: 36px; }
-  .sections { display: grid; align-self: end; padding-bottom: 28px; font-size: 17px; font-weight: 600; }
-  .sections a { display: flex; align-items: center; min-height: 32px; text-decoration: none; }
-  .sections a:hover { text-decoration: underline; }
-  .sections a[aria-current] { text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: .3em; }
-  .portrait { grid-column: 2; grid-row: 3; align-self: end; justify-self: end; width: 100%; height: 100%; max-height: 300px; object-fit: contain; object-position: right bottom; }
-  .jump, .also { display: none; }
-  .statement { font-size: clamp(34px, 3.3vw, 54px); }
-  main { width: 100%; max-width: 1200px; margin-inline: auto; }
-}
-
-/* Tall windows: room for a larger portrait under the menu */
-@media (min-width: 1000px) and (min-height: 880px) {
-  .rail { grid-template-rows: auto auto auto minmax(0, 1fr); }
-  .portrait { grid-column: 1 / -1; grid-row: 4; max-height: 340px; }
-}
-
-@media print { .rail, .actions { position: static !important; height: auto; } .sections, .jump, details { display: none; } }
-
-/* On load, the three proofs are highlighted one after another. The text is there from the start. */
+/* On load, the three results are highlighted one after another. The text is there from the start. */
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 @media (prefers-reduced-motion: no-preference) {
-  .glance mark { background: linear-gradient(var(--yellow), var(--yellow)) no-repeat 0 / 100% 100%; animation: swipe .5s .25s cubic-bezier(.6, 0, .2, 1) backwards; }
-  .glance li:nth-child(2) mark { animation-delay: .5s; }
-  .glance li:nth-child(3) mark { animation-delay: .75s; }
+  .proofs mark { background: linear-gradient(var(--yellow), var(--yellow)) no-repeat 0 / 100% 100%; animation: swipe .5s .25s cubic-bezier(.6, 0, .2, 1) backwards; }
+  .proofs li:nth-child(2) mark { animation-delay: .5s; }
+  .proofs li:nth-child(3) mark { animation-delay: .75s; }
   @keyframes swipe { from { background-size: 0 100%; } }
 }
 </style>
 </head>
-<body>
+<body id="top">
 <a class="skip" href="#work">Skip to the work</a>
 
-<header class="rail">
-  <div class="who">
-    <h1>Kaif <span>Ahmed</span></h1>
-    <p class="role">AI Engineer at Tiger Analytics</p>
-    <p class="place">Chennai, India. Open to relocation and remote.</p>
-  </div>
-  <ul class="actions">
-    <li class="resume"><a class="button" href="Kaif_Ahmed_Resume.pdf" target="_blank" rel="noopener">Resume <span>(PDF)</span></a></li>
-    <li class="mail"><a href="mailto:kaifahmed1052004@gmail.com"><span class="long">kaifahmed1052004@gmail.com</span><span class="short">Email</span></a> <button type="button" data-copy="kaifahmed1052004@gmail.com" aria-label="Copy email address" hidden>Copy</button></li>
-    <li><a href="https://www.linkedin.com/in/kaif-ahmed-r">LinkedIn</a></li>
-    <li><a href="https://github.com/l-kaif-l">GitHub</a></li>
-    <li class="extra"><a href="https://leetcode.com/u/kaifahmed1052004">LeetCode</a></li>
-  </ul>
-  <nav class="sections" aria-label="Sections">
+<header class="bar">
+  <h1>Kaif Ahmed</h1>
+  <nav aria-label="Sections">
     <a href="#work">Work</a>
     <a href="#experience">Experience</a>
     <a href="#skills">Skills</a>
     <a href="#publications">Publications</a>
     <a href="#contact">Contact</a>
   </nav>
-  <img class="portrait" src="portrait.webp" width="384" height="315" alt="Kaif Ahmed, smiling, in glasses and a dark suit">
+  <a class="button" href="Kaif_Ahmed_Resume.pdf" target="_blank" rel="noopener">Resume</a>
 </header>
 
 <main>
-<section id="work">
+<section class="hero">
+  <p class="role">AI Engineer at Tiger Analytics</p>
   <p class="statement">I build production GenAI: agents, LLM pipelines and the backend behind them.</p>
+  <div class="side">
+    <p class="place">Chennai, India. Open to relocation and remote.</p>
+    <ul class="reach">
+      <li><a href="mailto:kaifahmed1052004@gmail.com">Email</a></li>
+      <li><a href="https://www.linkedin.com/in/kaif-ahmed-r">LinkedIn</a></li>
+      <li><a href="https://github.com/l-kaif-l">GitHub</a></li>
+    </ul>
+  </div>
+  <img class="portrait" src="portrait.webp" width="384" height="315" alt="Kaif Ahmed, smiling, in glasses and a dark suit">
+</section>
 
-  <h2 class="heads"><span>What I build</span> <span>Proof it works</span></h2>
-  <ul class="glance">
-    <li><a href="#text-to-sql">
-      <span class="what"><b>Text-to-SQL assistant</b> <span>Answers plain-English questions from a database, for a financial advisory client.</span></span>
-      <span class="proof"><mark>95%</mark> <span>accuracy on 200 test questions</span></span>
-    </a></li>
-    <li><a href="#process">
-      <span class="what"><b>Process transformation tool</b> <span>Turns written procedures into process maps, then into a better process.</span></span>
-      <span class="proof"><mark>About 30%</mark> <span>lower LLM costs</span></span>
-    </a></li>
-    <li><a href="#meeting">
-      <span class="what"><b>Meeting discovery bot</b> <span>Follows a live call and suggests what to ask next.</span></span>
-      <span class="proof"><mark>In use</mark> <span>by internal teams</span></span>
-    </a></li>
+<section class="proofs" id="work">
+  <h2 class="quiet">Selected work and results</h2>
+  <ul>
+    <li><a href="#text-to-sql"><b>Text-to-SQL assistant</b> <mark>95%</mark> <span>accuracy on 200 test questions</span></a></li>
+    <li><a href="#process"><b>Process transformation tool</b> <mark>About 30%</mark> <span>lower LLM costs</span></a></li>
+    <li><a href="#meeting"><b>Meeting discovery bot</b> <mark>In use</mark> <span>by internal teams</span></a></li>
   </ul>
-  <nav class="jump" aria-label="More on this page">
-    <a href="#experience">Experience</a>
-    <a href="#skills">Skills</a>
-    <a href="#publications">Publications</a>
-    <a href="#contact">Contact</a>
-  </nav>
+</section>
 
-  <h2>How each one works</h2>
-  <p class="note">The examples use made-up content, not client or company data.</p>
+<section class="part work">
+  <div class="title">
+    <h2>How they work</h2>
+    <p class="note">Shown with made-up examples, not client or company data.</p>
+  </div>
 
   <article class="project" id="text-to-sql">
-    <div class="title">
+    <div class="about">
       <h3>Text-to-SQL assistant</h3>
-      <p>For a financial advisory client</p>
+      <p>Answers plain-English questions from a database, for a financial advisory client. <mark>95% accuracy</mark>, in 6 to 8 seconds.</p>
       <p class="stack">LangGraph, FastAPI, Databricks Apps, Microsoft Presidio</p>
     </div>
     <div class="strip">
-      <div class="in">
-        <p class="label">A question goes in</p>
-        <p class="chat">Priya here. Which accounts have no review booked?</p>
-      </div>
-      <div class="inside">
-        <p class="label">The agent works it out</p>
-        <ol class="steps">
-          <li>Hides personal data from the LLM
-            <span class="eg"><mark>&lt;PERSON&gt;</mark> here. Which accounts…</span></li>
-          <li>Writes the SQL and runs it
-            <code>SELECT name FROM accounts
-WHERE <del>review</del> <mark>next_review</mark> IS NULL</code></li>
-          <li>Hits an error, fixes it and runs again</li>
-        </ol>
-      </div>
-      <div class="out">
-        <p class="label">The answer comes out</p>
-        <p>No review booked:</p>
-        <ul class="table"><li>Cedar</li><li>Harbour</li><li>Linden</li></ul>
-      </div>
+      <div class="in"><p class="label">Question</p><p class="chat">Which accounts have no review booked?</p></div>
+      <div class="inside"><p class="label">SQL that corrects itself</p><code>SELECT name
+FROM accounts
+WHERE <del>review</del>
+  <mark>next_review</mark>
+  IS NULL</code></div>
+      <div class="out"><p class="label">Answer</p><ul class="answers"><li>Cedar</li><li>Harbour</li><li>Linden</li></ul></div>
     </div>
-    <dl class="tell">
-      <div><dt>Problem</dt><dd>Getting answers from the database meant writing SQL, and personal data had to stay out of prompts.</dd></div>
-      <div><dt>What I built</dt><dd>A LangGraph agent that routes questions, then writes, runs and corrects its own SQL. Microsoft Presidio masks personal data before every LLM call.</dd></div>
-      <div><dt>Result</dt><dd><mark>95% accuracy</mark> on 200 test questions, with answers in <mark>6 to 8 seconds</mark>.</dd></div>
-    </dl>
     <details>
-      <summary>See the architecture</summary>
-      <div class="build">
+      <summary>How I built it</summary>
+      <div class="story">
         <svg class="flow" viewBox="0 0 336 372" role="img" aria-label="Flow: question, mask personal data, route, write SQL, run SQL, answer. If the SQL fails, the flow goes back to write SQL.">
-          <path d="M195 46V68m-6-7 6 7 6-7M195 110v22m-6-7 6 7 6-7M195 174v22m-6-7 6 7 6-7M195 238v22m-6-7 6 7 6-7M195 302v22m-6-7 6 7 6-7"/>
-          <path d="M60 281H36q-12 0-12-12V229q0-12 12-12H59m-7-6 7 6-7 6"/>
-          <rect x="60" y="2" width="270" height="44"/><rect x="60" y="68" width="270" height="42"/><rect x="60" y="132" width="270" height="42"/><rect class="key" x="60" y="196" width="270" height="42"/><rect class="key" x="60" y="260" width="270" height="42"/><rect x="60" y="326" width="270" height="44"/>
-          <text x="195" y="30">Question</text><text x="195" y="94">Mask personal data (Presidio)</text><text x="195" y="158">Route (LangGraph agent)</text><text x="195" y="222">Write SQL (LLM)</text><text x="195" y="286">Run SQL, go back on error</text><text x="195" y="354">Answer</text>
-        </svg>
-        <div>
-          <p>The agent is served with FastAPI on Databricks Apps. It handles up to 3 queries per request and has 5-turn memory.</p>
-        </div>
+            <path d="M195 46V68m-6-7 6 7 6-7M195 110v22m-6-7 6 7 6-7M195 174v22m-6-7 6 7 6-7M195 238v22m-6-7 6 7 6-7M195 302v22m-6-7 6 7 6-7"/>
+            <path d="M60 281H36q-12 0-12-12V229q0-12 12-12H59m-7-6 7 6-7 6"/>
+            <rect x="60" y="2" width="270" height="44"/><rect x="60" y="68" width="270" height="42"/><rect x="60" y="132" width="270" height="42"/><rect class="key" x="60" y="196" width="270" height="42"/><rect class="key" x="60" y="260" width="270" height="42"/><rect x="60" y="326" width="270" height="44"/>
+            <text x="195" y="30">Question</text><text x="195" y="94">Mask personal data (Presidio)</text><text x="195" y="158">Route (LangGraph agent)</text><text x="195" y="222">Write SQL (LLM)</text><text x="195" y="286">Run SQL, go back on error</text><text x="195" y="354">Answer</text>
+          </svg>
+        <dl>
+          <dt>Problem</dt><dd>Getting answers from the database meant writing SQL, and personal data had to stay out of prompts.</dd>
+          <dt>What I built</dt><dd>A LangGraph agent that routes questions, then writes, runs and corrects its own SQL. Microsoft Presidio masks personal data before every LLM call. Served with FastAPI on Databricks Apps.</dd>
+          <dt>Result</dt><dd><mark>95% accuracy</mark> on 200 test questions, with answers in <mark>6 to 8 seconds</mark>. Handles up to 3 queries per request, with 5-turn memory.</dd>
+        </dl>
       </div>
     </details>
   </article>
 
   <article class="project" id="process">
-    <div class="title">
+    <div class="about">
       <h3>Process transformation tool</h3>
-      <p>Internal GenAI product</p>
+      <p>Turns written procedures into process maps, then redesigns them. Caching cut LLM costs by <mark>about 30%</mark>.</p>
       <p class="stack">LLM structured outputs, content-hash caching, LLM evaluation</p>
     </div>
     <div class="strip">
-      <div class="in">
-        <p class="label">A procedure goes in</p>
-        <p class="page">Print the invoice. Check it against the order by hand. Carry it to a manager, who signs it. File a copy.</p>
-      </div>
-      <div class="inside">
-        <p class="label">Steps are mapped and redesigned</p>
-        <ol class="line">
-          <li class="cut"><s>Print the invoice</s> <em>Removed</em></li>
-          <li class="auto">Check it against the order <em>Automated</em></li>
-          <li class="cut"><s>Carry it to a manager</s> <em>Removed</em></li>
-          <li>Manager signs <em>Kept</em></li>
-          <li class="auto">File a copy <em>Automated</em></li>
-        </ol>
-      </div>
-      <div class="out">
-        <p class="label">A better one comes out</p>
-        <ol class="line">
-          <li>Invoice is checked automatically</li>
-          <li>Manager signs</li>
-          <li>Copy is filed automatically</li>
-        </ol>
-      </div>
+      <div class="in"><p class="label">Written procedure</p><p class="page">Print the invoice. Check it by hand. Carry it to a manager. Get it signed. File a copy.</p></div>
+      <div class="inside"><p class="label">Every step reviewed</p><ol class="steps"><li class="cut"><s>Print</s> <em>Removed</em></li><li class="auto">Check <em>Automated</em></li><li class="cut"><s>Carry</s> <em>Removed</em></li><li>Sign <em>Kept</em></li><li class="auto">File <em>Automated</em></li></ol></div>
+      <div class="out"><p class="label">Better process</p><ol class="steps"><li>Check</li><li>Sign</li><li>File</li></ol></div>
     </div>
-    <dl class="tell">
-      <div><dt>Problem</dt><dd>A written procedure is hard to improve until someone maps the steps.</dd></div>
-      <div><dt>What I built</dt><dd>A pipeline that draws the process map, then redesigns it in 3 stages: bottleneck removal, automation mapping and an optimizer.</dd></div>
-      <div><dt>Result</dt><dd>Content-hash caching cut LLM costs by <mark>about 30%</mark>, measured over one month.</dd></div>
-    </dl>
     <details>
-      <summary>See the architecture</summary>
-      <div class="build">
+      <summary>How I built it</summary>
+      <div class="story">
         <svg class="flow" viewBox="0 0 336 500" role="img" aria-label="Flow: operating procedure, content hash, LLM with structured output, process map, remove bottlenecks, map automation, optimizer, redesigned process. Content seen before goes straight from the hash to the process map.">
-          <path d="M195 46V68m-6-7 6 7 6-7M195 110v22m-6-7 6 7 6-7M195 174v22m-6-7 6 7 6-7M195 238v22m-6-7 6 7 6-7M195 302v22m-6-7 6 7 6-7M195 366v22m-6-7 6 7 6-7M195 430v22m-6-7 6 7 6-7"/>
-          <path d="M60 89H36q-12 0-12 12V205q0 12 12 12H59m-7-6 7 6-7 6"/>
-          <rect x="60" y="2" width="270" height="44"/><rect class="key" x="60" y="68" width="270" height="42"/><rect x="60" y="132" width="270" height="42"/><rect x="60" y="196" width="270" height="42"/><rect x="60" y="260" width="270" height="42"/><rect x="60" y="324" width="270" height="42"/><rect x="60" y="388" width="270" height="42"/><rect x="60" y="454" width="270" height="44"/>
-          <text x="195" y="30">Operating procedure</text><text x="195" y="94">Content hash: seen before?</text><text x="195" y="158">LLM, structured output</text><text x="195" y="222">Process map</text><text x="195" y="286">Remove bottlenecks</text><text x="195" y="350">Map automation</text><text x="195" y="414">Optimizer</text><text x="195" y="482">Redesigned process</text>
-        </svg>
-        <div>
-          <p>When the same content comes in again, the saved result is reused and the LLM is skipped. I also set up the LLM evaluation and observability pipeline.</p>
-        </div>
+            <path d="M195 46V68m-6-7 6 7 6-7M195 110v22m-6-7 6 7 6-7M195 174v22m-6-7 6 7 6-7M195 238v22m-6-7 6 7 6-7M195 302v22m-6-7 6 7 6-7M195 366v22m-6-7 6 7 6-7M195 430v22m-6-7 6 7 6-7"/>
+            <path d="M60 89H36q-12 0-12 12V205q0 12 12 12H59m-7-6 7 6-7 6"/>
+            <rect x="60" y="2" width="270" height="44"/><rect class="key" x="60" y="68" width="270" height="42"/><rect x="60" y="132" width="270" height="42"/><rect x="60" y="196" width="270" height="42"/><rect x="60" y="260" width="270" height="42"/><rect x="60" y="324" width="270" height="42"/><rect x="60" y="388" width="270" height="42"/><rect x="60" y="454" width="270" height="44"/>
+            <text x="195" y="30">Operating procedure</text><text x="195" y="94">Content hash: seen before?</text><text x="195" y="158">LLM, structured output</text><text x="195" y="222">Process map</text><text x="195" y="286">Remove bottlenecks</text><text x="195" y="350">Map automation</text><text x="195" y="414">Optimizer</text><text x="195" y="482">Redesigned process</text>
+          </svg>
+        <dl>
+          <dt>Problem</dt><dd>A written procedure is hard to improve until someone maps the steps.</dd>
+          <dt>What I built</dt><dd>A pipeline that uses LLM structured outputs to draw the process map, then redesigns it in 3 stages: bottleneck removal, automation mapping and an optimizer. I also set up the LLM evaluation and observability pipeline.</dd>
+          <dt>Result</dt><dd>Content-hash caching reuses earlier results, which cut LLM costs by <mark>about 30%</mark>, measured over one month.</dd>
+        </dl>
       </div>
     </details>
   </article>
 
   <article class="project" id="meeting">
-    <div class="title">
+    <div class="about">
       <h3>Meeting discovery bot</h3>
-      <p>Internal tool</p>
+      <p>Follows a live call and suggests what to ask next. <mark>Used by internal teams</mark>.</p>
       <p class="stack">LLM, APScheduler, GCP, AES-256, Fernet</p>
     </div>
     <div class="strip">
-      <div class="in">
-        <p class="label">Live captions go in</p>
-        <p class="captions"><span>Most orders still come in by phone.</span></p>
-        <p class="captions"><span>Then someone types them up.</span></p>
-      </div>
-      <div class="inside">
-        <p class="label">An LLM reads them</p>
-        <svg class="dial" viewBox="0 0 180 180" role="img" aria-label="every 2 minutes"><path d="M90 16a74 74 0 1 1-52.300 21.700"/><path d="M24 38.500l14.500-1.500 1 15"/><text class="unit" x="90" y="62">every</text><text x="90" y="112">2</text><text class="unit" x="90" y="136">minutes</text></svg>
-      </div>
-      <div class="out">
-        <p class="label">Questions come out</p>
-        <ul class="ask"><li>What happens when an order is typed in wrong?</li><li>Who notices if one is missed?</li></ul>
-      </div>
+      <div class="in"><p class="label">Live captions</p><p class="caption"><span>Most orders still come in by phone.</span></p></div>
+      <div class="inside"><p class="label">An LLM reads them</p><svg class="dial" viewBox="0 0 180 180" role="img" aria-label="every 2 minutes"><path d="M90 16a74 74 0 1 1-52.300 21.700"/><path d="M24 38.500l14.500-1.500 1 15"/><text class="unit" x="90" y="62">every</text><text x="90" y="112">2</text><text class="unit" x="90" y="136">minutes</text></svg></div>
+      <div class="out"><p class="label">What to ask next</p><p class="ask">What happens when an order is typed in wrong?</p></div>
     </div>
-    <dl class="tell">
-      <div><dt>Problem</dt><dd>It is hard to listen closely and plan the next question at once.</dd></div>
-      <div><dt>What I built</dt><dd>A bot that joins calls on schedule, reads live captions every 2 minutes and suggests questions.</dd></div>
-      <div><dt>Result</dt><dd><mark>Used by internal teams</mark>, deployed on GCP.</dd></div>
-    </dl>
     <details>
-      <summary>See the architecture</summary>
-      <div class="build">
+      <summary>How I built it</summary>
+      <div class="story">
         <svg class="flow" viewBox="0 0 336 308" role="img" aria-label="Flow: join on schedule, live captions, LLM, suggested questions, encrypted storage. Every 2 minutes the flow goes back from suggested questions to live captions.">
-          <path d="M195 46V68m-6-7 6 7 6-7M195 110v22m-6-7 6 7 6-7M195 174v22m-6-7 6 7 6-7M195 238v22m-6-7 6 7 6-7"/>
-          <path d="M60 217H36q-12 0-12-12V101q0-12 12-12H59m-7-6 7 6-7 6"/>
-          <rect x="60" y="2" width="270" height="44"/><rect class="key" x="60" y="68" width="270" height="42"/><rect class="key" x="60" y="132" width="270" height="42"/><rect class="key" x="60" y="196" width="270" height="42"/><rect x="60" y="262" width="270" height="44"/>
-          <text x="195" y="30">Join on schedule (APScheduler)</text><text x="195" y="94">Live captions, every 2 minutes</text><text x="195" y="158">LLM</text><text x="195" y="222">Suggested questions</text><text x="195" y="290">Encrypted storage</text>
-        </svg>
-        <div>
-          <p>APScheduler joins each meeting automatically. Stored data is encrypted with AES-256 and Fernet.</p>
-        </div>
+            <path d="M195 46V68m-6-7 6 7 6-7M195 110v22m-6-7 6 7 6-7M195 174v22m-6-7 6 7 6-7M195 238v22m-6-7 6 7 6-7"/>
+            <path d="M60 217H36q-12 0-12-12V101q0-12 12-12H59m-7-6 7 6-7 6"/>
+            <rect x="60" y="2" width="270" height="44"/><rect class="key" x="60" y="68" width="270" height="42"/><rect class="key" x="60" y="132" width="270" height="42"/><rect class="key" x="60" y="196" width="270" height="42"/><rect x="60" y="262" width="270" height="44"/>
+            <text x="195" y="30">Join on schedule (APScheduler)</text><text x="195" y="94">Live captions, every 2 minutes</text><text x="195" y="158">LLM</text><text x="195" y="222">Suggested questions</text><text x="195" y="290">Encrypted storage</text>
+          </svg>
+        <dl>
+          <dt>Problem</dt><dd>It is hard to listen closely and plan the next question at once.</dd>
+          <dt>What I built</dt><dd>A bot that joins calls on schedule with APScheduler, reads live captions every 2 minutes and suggests questions with an LLM. Stored data is encrypted (AES-256, Fernet).</dd>
+          <dt>Result</dt><dd><mark>Used by internal teams</mark>, deployed on GCP.</dd>
+        </dl>
       </div>
     </details>
   </article>
 </section>
 
-<section id="experience">
+<section class="part" id="experience">
   <h2>Experience and education</h2>
   <ul class="rows">
     <li><p class="when">Nov 2025 to present</p><div>
@@ -495,11 +375,11 @@ WHERE <del>review</del> <mark>next_review</mark> IS NULL</code></li>
       <p>Led 10 AI/ML events, grew attendance 40% and coached 15+ members.</p></div></li>
     <li><p class="when">Oct 2021 to May 2025</p><div>
       <h3>B.Tech, Computer Science and Engineering (Artificial Intelligence)</h3>
-      <p>Amrita Vishwa Vidyapeetham, Chennai. GPA 8.54/10.</p></div></li>
+      <p>Amrita Vishwa Vidyapeetham, Chennai. GPA&nbsp;8.54/10.</p></div></li>
   </ul>
 </section>
 
-<section id="skills">
+<section class="part" id="skills">
   <h2>Skills</h2>
   <dl class="rows">
     <div><dt>GenAI</dt><dd>LLMs, AI agents, LangGraph, LangChain, RAG, structured outputs, prompt engineering, LLM evaluation, Text-to-SQL, OpenAI / Azure OpenAI, Gemini</dd></div>
@@ -509,7 +389,7 @@ WHERE <del>review</del> <mark>next_review</mark> IS NULL</code></li>
   </dl>
 </section>
 
-<section id="publications">
+<section class="part" id="publications">
   <h2>Four IEEE publications</h2>
   <ul class="rows">
     <li><p class="when">RMKMATE 2025</p><div>
@@ -525,19 +405,21 @@ WHERE <del>review</del> <mark>next_review</mark> IS NULL</code></li>
   </ul>
 </section>
 
-<section id="contact">
+<section class="part contact" id="contact">
   <h2>Get in touch</h2>
-  <p class="address"><a href="mailto:kaifahmed1052004@gmail.com">kaifahmed1052004@gmail.com</a> <button type="button" data-copy="kaifahmed1052004@gmail.com" aria-label="Copy email address" hidden>Copy</button></p>
-  <p class="also"><a href="Kaif_Ahmed_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a> <a href="https://www.linkedin.com/in/kaif-ahmed-r">LinkedIn</a> <a href="https://github.com/l-kaif-l">GitHub</a> <a href="https://leetcode.com/u/kaifahmed1052004">LeetCode</a></p>
-  <details>
-    <summary>Send a message from this page instead</summary>
-    <form action="https://formspree.io/f/xrbekzwy" method="post">
-      <label for="name">Name<input id="name" name="name" autocomplete="name" required></label>
-      <label for="email">Email<input id="email" name="email" type="email" autocomplete="email" required></label>
-      <label for="message">Message<textarea id="message" name="message" rows="4" required></textarea></label>
-      <button class="button">Send message</button>
-    </form>
-  </details>
+  <div>
+    <p class="address"><a href="mailto:kaifahmed1052004@gmail.com">kaifahmed1052004@gmail.com</a> <button type="button" data-copy="kaifahmed1052004@gmail.com" aria-label="Copy email address" hidden>Copy</button></p>
+    <p class="also"><a href="https://www.linkedin.com/in/kaif-ahmed-r">LinkedIn</a> <a href="https://github.com/l-kaif-l">GitHub</a> <a href="https://leetcode.com/u/kaifahmed1052004">LeetCode</a> <a href="Kaif_Ahmed_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></p>
+    <details>
+      <summary>Send a message here instead</summary>
+      <form action="https://formspree.io/f/xrbekzwy" method="post">
+        <label for="name">Name<input id="name" name="name" autocomplete="name" required></label>
+        <label for="email">Email<input id="email" name="email" type="email" autocomplete="email" required></label>
+        <label for="message">Message<textarea id="message" name="message" rows="4" required></textarea></label>
+        <button class="button">Send message</button>
+      </form>
+    </details>
+  </div>
 </section>
 </main>
 <p class="quiet" role="status" id="status"></p>
@@ -555,13 +437,13 @@ WHERE <del>review</del> <mark>next_review</mark> IS NULL</code></li>
     });
   }
 
-  // Mark the section being read in the side menu.
-  const links = [...document.querySelectorAll(".sections a")];
+  // Mark the section being read in the menu.
+  const links = [...document.querySelectorAll(".bar nav a")];
   const parts = links.map(link => document.querySelector(link.hash));
   const mark = () => {
-    let now = parts.findLastIndex(part => part.getBoundingClientRect().top < innerHeight * .4);
+    let now = parts.findLastIndex(part => part.getBoundingClientRect().top < Math.min(innerHeight * .3, 300));
     if (innerHeight + scrollY > document.documentElement.scrollHeight - 4) now = parts.length - 1;
-    links.forEach((link, i) => i === Math.max(now, 0) ? link.setAttribute("aria-current", "true") : link.removeAttribute("aria-current"));
+    links.forEach((link, i) => i === now ? link.setAttribute("aria-current", "true") : link.removeAttribute("aria-current"));
   };
   if (parts.findLastIndex) { addEventListener("scroll", mark, { passive: true }); addEventListener("resize", mark); mark(); }
 }
