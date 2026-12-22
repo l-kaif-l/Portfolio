@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Kaif Ahmed, AI Engineer</title>
   <meta name="description" content="Kaif Ahmed is an AI Engineer in Chennai building production GenAI: agents, LLM pipelines and the backend behind them.">
   <link rel="canonical" href="https://l-kaif-l.github.io/Portfolio/">
@@ -13,271 +13,300 @@
   <meta property="og:image" content="https://l-kaif-l.github.io/Portfolio/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Kaif Ahmed, AI Engineer, above a transit map of three AI projects">
+  <meta property="og:image:alt" content="Kaif Ahmed, AI Engineer, beside three projects and their results">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#ffd23a">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="preload" href="fonts/hammersmith-one.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/site.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<a class="skip" href="#work">Skip to selected work</a>
+<a class="skip" href="#work">Skip to the work</a>
 
-<div class="top">
-  <p>Chennai, India. Open to relocation and remote.</p>
-  <nav class="links" aria-label="Sections">
+<header class="rail">
+  <div class="who">
+    <h1>Kaif <span>Ahmed</span></h1>
+    <p class="role">AI Engineer at Tiger Analytics</p>
+    <p class="place">Chennai, India. Open to relocation and remote.</p>
+  </div>
+  <ul class="actions">
+    <li class="resume"><a class="button" href="Kaif_Ahmed_Resume.pdf" target="_blank" rel="noopener">Resume <span>(PDF)</span></a></li>
+    <li class="mail"><a href="mailto:kaifahmed1052004@gmail.com"><span class="long">kaifahmed1052004@gmail.com</span><span class="short">Email</span></a> <button type="button" data-copy="kaifahmed1052004@gmail.com" aria-label="Copy email address" hidden>Copy</button></li>
+    <li><a href="https://www.linkedin.com/in/kaif-ahmed-r">LinkedIn</a></li>
+    <li><a href="https://github.com/l-kaif-l">GitHub</a></li>
+    <li class="extra"><a href="https://leetcode.com/u/kaifahmed1052004">LeetCode</a></li>
+  </ul>
+  <nav class="sections" aria-label="Sections">
     <a href="#work">Work</a>
     <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
     <a href="#publications">Publications</a>
     <a href="#contact">Contact</a>
   </nav>
-</div>
+  <img class="portrait" src="kaif-ahmed.webp" width="384" height="315" alt="Kaif Ahmed, smiling, in glasses and a dark suit">
+</header>
 
 <main>
-<section class="intro">
-  <div>
-    <h1>Kaif Ahmed</h1>
-    <p class="headline">AI Engineer building production GenAI: agents, LLM pipelines and the backend behind them</p>
-    <div class="links">
-      <a class="button" href="Kaif_Ahmed_Resume.pdf">Resume (PDF)</a>
-      <a href="mailto:kaifahmed1052004@gmail.com">Email me</a>
-      <a href="https://www.linkedin.com/in/kaif-ahmed-r">LinkedIn</a>
-      <a href="https://github.com/l-kaif-l">GitHub</a>
+<section id="work">
+  <p class="statement">I build production GenAI: agents, LLM pipelines and the backend behind them.</p>
+
+  <h2 class="heads"><span>What I build</span> <span>Proof it works</span></h2>
+  <ul class="glance">
+    <li><a href="#text-to-sql">
+      <span class="what"><b>Text-to-SQL assistant</b> <span>Answers plain-English questions from a database, for a financial advisory client.</span></span>
+      <span class="proof"><mark>95%</mark> <span>accuracy on 200 test questions</span></span>
+    </a></li>
+    <li><a href="#process">
+      <span class="what"><b>Process transformation tool</b> <span>Turns written procedures into process maps, then into a better process.</span></span>
+      <span class="proof"><mark>About 30%</mark> <span>lower LLM costs</span></span>
+    </a></li>
+    <li><a href="#meeting">
+      <span class="what"><b>Meeting discovery bot</b> <span>Follows a live call and suggests what to ask next.</span></span>
+      <span class="proof"><mark>In use</mark> <span>by internal teams</span></span>
+    </a></li>
+  </ul>
+  <nav class="jump" aria-label="More on this page">
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#publications">Publications</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <h2>How each one works</h2>
+  <p class="note">The examples use made-up content, not client or company data.</p>
+
+  <article class="project" id="text-to-sql">
+    <div class="title">
+      <h3>Text-to-SQL assistant</h3>
+      <p>For a financial advisory client</p>
+      <p class="stack">LangGraph, FastAPI, Databricks Apps, Microsoft Presidio</p>
     </div>
-  </div>
-  <img class="photo" src="kaif-ahmed.webp" width="332" height="332" alt="Kaif Ahmed, smiling, in glasses and a dark suit">
+    <div class="strip">
+      <div class="in">
+        <p class="label">A question goes in</p>
+        <p class="chat">Priya here. Which accounts have no review booked?</p>
+      </div>
+      <div class="inside">
+        <p class="label">The agent works it out</p>
+        <ol class="steps">
+          <li>Hides personal data from the LLM
+            <span class="eg"><mark>&lt;PERSON&gt;</mark> here. Which accounts…</span></li>
+          <li>Writes the SQL and runs it
+            <code>SELECT name FROM accounts
+WHERE <del>review</del> <mark>next_review</mark> IS NULL</code></li>
+          <li>Hits an error, fixes it and runs again</li>
+        </ol>
+      </div>
+      <div class="out">
+        <p class="label">The answer comes out</p>
+        <p>No review booked:</p>
+        <ul class="table"><li>Cedar</li><li>Harbour</li><li>Linden</li></ul>
+      </div>
+    </div>
+    <dl class="tell">
+      <div><dt>Problem</dt><dd>Getting answers from the database meant writing SQL, and personal data had to stay out of prompts.</dd></div>
+      <div><dt>What I built</dt><dd>A LangGraph agent that routes questions, then writes, runs and corrects its own SQL. Microsoft Presidio masks personal data before every LLM call.</dd></div>
+      <div><dt>Result</dt><dd><mark>95% accuracy</mark> on 200 test questions, with answers in <mark>6 to 8 seconds</mark>.</dd></div>
+    </dl>
+    <details>
+      <summary>See the architecture</summary>
+      <div class="build">
+        <svg class="flow" viewBox="0 0 336 372" role="img" aria-label="Flow: question, mask personal data, route, write SQL, run SQL, answer. If the SQL fails, the flow goes back to write SQL.">
+          <path d="M195 46V68m-6-7 6 7 6-7M195 110v22m-6-7 6 7 6-7M195 174v22m-6-7 6 7 6-7M195 238v22m-6-7 6 7 6-7M195 302v22m-6-7 6 7 6-7"/>
+          <path d="M60 281H36q-12 0-12-12V229q0-12 12-12H59m-7-6 7 6-7 6"/>
+          <rect x="60" y="2" width="270" height="44"/><rect x="60" y="68" width="270" height="42"/><rect x="60" y="132" width="270" height="42"/><rect class="key" x="60" y="196" width="270" height="42"/><rect class="key" x="60" y="260" width="270" height="42"/><rect x="60" y="326" width="270" height="44"/>
+          <text x="195" y="30">Question</text><text x="195" y="94">Mask personal data (Presidio)</text><text x="195" y="158">Route (LangGraph agent)</text><text x="195" y="222">Write SQL (LLM)</text><text x="195" y="286">Run SQL, go back on error</text><text x="195" y="354">Answer</text>
+        </svg>
+        <div>
+          <p>The agent is served with FastAPI on Databricks Apps. It handles up to 3 queries per request and has 5-turn memory.</p>
+        </div>
+      </div>
+    </details>
+  </article>
+
+  <article class="project" id="process">
+    <div class="title">
+      <h3>Process transformation tool</h3>
+      <p>Internal GenAI product</p>
+      <p class="stack">LLM structured outputs, content-hash caching, LLM evaluation</p>
+    </div>
+    <div class="strip">
+      <div class="in">
+        <p class="label">A procedure goes in</p>
+        <p class="page">Print the invoice. Check it against the order by hand. Carry it to a manager, who signs it. File a copy.</p>
+      </div>
+      <div class="inside">
+        <p class="label">Steps are mapped and redesigned</p>
+        <ol class="line">
+          <li class="cut"><s>Print the invoice</s> <em>Removed</em></li>
+          <li class="auto">Check it against the order <em>Automated</em></li>
+          <li class="cut"><s>Carry it to a manager</s> <em>Removed</em></li>
+          <li>Manager signs <em>Kept</em></li>
+          <li class="auto">File a copy <em>Automated</em></li>
+        </ol>
+      </div>
+      <div class="out">
+        <p class="label">A better one comes out</p>
+        <ol class="line">
+          <li>Invoice is checked automatically</li>
+          <li>Manager signs</li>
+          <li>Copy is filed automatically</li>
+        </ol>
+      </div>
+    </div>
+    <dl class="tell">
+      <div><dt>Problem</dt><dd>A written procedure is hard to improve until someone maps the steps.</dd></div>
+      <div><dt>What I built</dt><dd>A pipeline that draws the process map, then redesigns it in 3 stages: bottleneck removal, automation mapping and an optimizer.</dd></div>
+      <div><dt>Result</dt><dd>Content-hash caching cut LLM costs by <mark>about 30%</mark>, measured over one month.</dd></div>
+    </dl>
+    <details>
+      <summary>See the architecture</summary>
+      <div class="build">
+        <svg class="flow" viewBox="0 0 336 500" role="img" aria-label="Flow: operating procedure, content hash, LLM with structured output, process map, remove bottlenecks, map automation, optimizer, redesigned process. Content seen before goes straight from the hash to the process map.">
+          <path d="M195 46V68m-6-7 6 7 6-7M195 110v22m-6-7 6 7 6-7M195 174v22m-6-7 6 7 6-7M195 238v22m-6-7 6 7 6-7M195 302v22m-6-7 6 7 6-7M195 366v22m-6-7 6 7 6-7M195 430v22m-6-7 6 7 6-7"/>
+          <path d="M60 89H36q-12 0-12 12V205q0 12 12 12H59m-7-6 7 6-7 6"/>
+          <rect x="60" y="2" width="270" height="44"/><rect class="key" x="60" y="68" width="270" height="42"/><rect x="60" y="132" width="270" height="42"/><rect x="60" y="196" width="270" height="42"/><rect x="60" y="260" width="270" height="42"/><rect x="60" y="324" width="270" height="42"/><rect x="60" y="388" width="270" height="42"/><rect x="60" y="454" width="270" height="44"/>
+          <text x="195" y="30">Operating procedure</text><text x="195" y="94">Content hash: seen before?</text><text x="195" y="158">LLM, structured output</text><text x="195" y="222">Process map</text><text x="195" y="286">Remove bottlenecks</text><text x="195" y="350">Map automation</text><text x="195" y="414">Optimizer</text><text x="195" y="482">Redesigned process</text>
+        </svg>
+        <div>
+          <p>When the same content comes in again, the saved result is reused and the LLM is skipped. I also set up the LLM evaluation and observability pipeline.</p>
+        </div>
+      </div>
+    </details>
+  </article>
+
+  <article class="project" id="meeting">
+    <div class="title">
+      <h3>Meeting discovery bot</h3>
+      <p>Internal tool</p>
+      <p class="stack">LLM, APScheduler, GCP, AES-256, Fernet</p>
+    </div>
+    <div class="strip">
+      <div class="in">
+        <p class="label">Live captions go in</p>
+        <p class="captions"><span>Most orders still come in by phone.</span></p>
+        <p class="captions"><span>Then someone types them up.</span></p>
+      </div>
+      <div class="inside">
+        <p class="label">An LLM reads them</p>
+        <svg class="dial" viewBox="0 0 180 180" role="img" aria-label="every 2 minutes"><path d="M90 16a74 74 0 1 1-52.300 21.700"/><path d="M24 38.500l14.500-1.500 1 15"/><text class="unit" x="90" y="62">every</text><text x="90" y="112">2</text><text class="unit" x="90" y="136">minutes</text></svg>
+      </div>
+      <div class="out">
+        <p class="label">Questions come out</p>
+        <ul class="ask"><li>What happens when an order is typed in wrong?</li><li>Who notices if one is missed?</li></ul>
+      </div>
+    </div>
+    <dl class="tell">
+      <div><dt>Problem</dt><dd>It is hard to listen closely and plan the next question at once.</dd></div>
+      <div><dt>What I built</dt><dd>A bot that joins calls on schedule, reads live captions every 2 minutes and suggests questions.</dd></div>
+      <div><dt>Result</dt><dd><mark>Used by internal teams</mark>, deployed on GCP.</dd></div>
+    </dl>
+    <details>
+      <summary>See the architecture</summary>
+      <div class="build">
+        <svg class="flow" viewBox="0 0 336 308" role="img" aria-label="Flow: join on schedule, live captions, LLM, suggested questions, encrypted storage. Every 2 minutes the flow goes back from suggested questions to live captions.">
+          <path d="M195 46V68m-6-7 6 7 6-7M195 110v22m-6-7 6 7 6-7M195 174v22m-6-7 6 7 6-7M195 238v22m-6-7 6 7 6-7"/>
+          <path d="M60 217H36q-12 0-12-12V101q0-12 12-12H59m-7-6 7 6-7 6"/>
+          <rect x="60" y="2" width="270" height="44"/><rect class="key" x="60" y="68" width="270" height="42"/><rect class="key" x="60" y="132" width="270" height="42"/><rect class="key" x="60" y="196" width="270" height="42"/><rect x="60" y="262" width="270" height="44"/>
+          <text x="195" y="30">Join on schedule (APScheduler)</text><text x="195" y="94">Live captions, every 2 minutes</text><text x="195" y="158">LLM</text><text x="195" y="222">Suggested questions</text><text x="195" y="290">Encrypted storage</text>
+        </svg>
+        <div>
+          <p>APScheduler joins each meeting automatically. Stored data is encrypted with AES-256 and Fernet.</p>
+        </div>
+      </div>
+    </details>
+  </article>
 </section>
 
-<div class="map hero-map" id="work">
-  <svg class="wide" viewBox="0 0 1440 400" role="group" aria-label="Map of three projects as transit lines that meet at one LLM interchange">
-    <path class="b" pathLength="1" d="M0 60H440q16 0 28 12L542 146q12 12 28 12H690q16 0 28-12L792 72q12-12 28-12H960"/>
-    <path class="c" pathLength="1" d="M0 200H960"/>
-    <path class="t" pathLength="1" d="M0 340H440q16 0 28-12L542 254q12-12 28-12H690q16 0 28 12L792 328q12 12 28 12H960"/>
-    <g class="mid">
-      <circle class="stop" cx="130" cy="60" r="14"/><text x="130" y="104">Question</text>
-      <circle class="stop" cx="350" cy="60" r="14"/><text x="350" y="104">Mask personal data</text>
-      <circle class="stop" cx="130" cy="200" r="14"/><text x="130" y="244">Operating procedure</text>
-      <circle class="stop" cx="130" cy="340" r="14"/><text x="130" y="384">Live captions</text>
-      <rect class="stop" x="608" y="136" width="44" height="128" rx="22"/><text class="big" x="630" y="112">LLM</text>
-      <circle class="stop" cx="850" cy="60" r="14"/><text x="850" y="104">Run SQL</text>
-      <circle class="stop" cx="850" cy="200" r="14"/><text x="850" y="244">Redesign</text>
-      <circle class="stop" cx="850" cy="340" r="14"/><text x="850" y="384">Suggest</text>
-    </g>
-    <a href="#text-to-sql"><circle class="stop" cx="970" cy="60" r="20"/><text class="big" x="1010" y="66">95% accuracy</text><text class="sub" x="1010" y="94">Text-to-SQL assistant, 200 test questions</text></a>
-    <a href="#process"><circle class="stop" cx="970" cy="200" r="20"/><text class="big" x="1010" y="206">About 30% lower cost</text><text class="sub" x="1010" y="234">Process transformation tool, LLM spend</text></a>
-    <a href="#meeting"><circle class="stop" cx="970" cy="340" r="20"/><text class="big" x="1010" y="346">Used by internal teams</text><text class="sub" x="1010" y="374">Meeting discovery bot</text></a>
-  </svg>
-  <svg class="tall" viewBox="0 0 335 340" role="group" aria-label="Map of three projects as transit lines that meet at one LLM interchange">
-    <path class="b" pathLength="1" d="M88 0V96q0 24 24 24H130"/>
-    <path class="c" pathLength="1" d="M56 0V186q0 24 24 24H130"/>
-    <path class="t" pathLength="1" d="M24 0V276q0 24 24 24H130"/>
-    <rect class="stop" x="6" y="28" width="100" height="36" rx="18"/><text class="big" x="122" y="56">LLM</text>
-    <a href="#text-to-sql"><circle class="stop" cx="132" cy="120" r="14"/><text class="big" x="158" y="124">95% accuracy</text><text class="sub" x="158" y="146">Text-to-SQL assistant</text></a>
-    <a href="#process"><circle class="stop" cx="132" cy="210" r="14"/><text class="big" x="158" y="214">~30% less cost</text><text class="sub" x="158" y="236">Process tool, LLM spend</text></a>
-    <a href="#meeting"><circle class="stop" cx="132" cy="300" r="14"/><text class="big" x="158" y="304">Used in-house</text><text class="sub" x="158" y="326">Meeting discovery bot</text></a>
-  </svg>
-</div>
-
-<article class="band project" id="text-to-sql">
-  <header>
-    <div>
-      <h2><span class="nowrap">Text-to-SQL</span> assistant</h2>
-      <p class="kind">For a financial advisory client. Tiger Analytics, Nov 2025 to present.</p>
-    </div>
-    <div class="result">
-      <p class="figure">95%</p>
-      <p>accuracy on 200 test questions, answered in 6 to 8 seconds</p>
-    </div>
-  </header>
-  <svg class="map wide" viewBox="0 0 1200 270" role="img" aria-label="Route: question, mask personal data, route, write SQL, run SQL, answer. Run SQL loops back to write SQL to self-correct.">
-    <path class="alt" d="M940 180V110q0-40-40-40H760q-40 0-40 40V180"/>
-    <path d="M-600 180H1140"/>
-    <path class="alt" style="stroke-width:6" d="M840 54l-16 16 16 16"/>
-    <g class="mid">
-      <circle class="stop" cx="60" cy="180" r="16"/><text x="60" y="230">Question</text>
-      <circle class="stop" cx="280" cy="180" r="16"/><text x="280" y="230">Mask personal data</text><text class="sub" x="280" y="254">Microsoft Presidio</text>
-      <circle class="stop" cx="500" cy="180" r="16"/><text x="500" y="230">Route</text><text class="sub" x="500" y="254">LangGraph agent</text>
-      <circle class="stop" cx="720" cy="180" r="16"/><text x="720" y="230">Write SQL</text><text class="sub" x="720" y="254">LLM</text>
-      <circle class="stop" cx="940" cy="180" r="16"/><text x="940" y="230">Run SQL</text>
-      <circle class="stop" cx="1140" cy="180" r="22"/><text x="1140" y="230">Answer</text>
-      <text x="830" y="40">Self-correct</text>
-    </g>
-    <circle class="train" r="13" style="offset-path:path('M-100 180H940V110q0-40-40-40H760q-40 0-40 40V180H1140')"/>
-  </svg>
-  <svg class="map tall" viewBox="0 0 335 460" role="img" aria-label="Route: question, mask personal data, route, write SQL, run SQL, answer. Run SQL loops back to write SQL to self-correct.">
-    <path class="alt" d="M80 350H50q-28 0-28-28V298q0-28 28-28H80"/>
-    <path d="M80 30V430"/>
-    <circle class="stop" cx="80" cy="30" r="14"/><text x="112" y="36">Question</text>
-    <circle class="stop" cx="80" cy="110" r="14"/><text x="112" y="110">Mask personal data</text><text class="sub" x="112" y="132">Microsoft Presidio</text>
-    <circle class="stop" cx="80" cy="190" r="14"/><text x="112" y="190">Route</text><text class="sub" x="112" y="212">LangGraph agent</text>
-    <circle class="stop" cx="80" cy="270" r="14"/><text x="112" y="270">Write SQL</text><text class="sub" x="112" y="292">LLM</text>
-    <circle class="stop" cx="80" cy="350" r="14"/><text x="112" y="350">Run SQL</text><text class="sub" x="112" y="372">Loops back to self-correct</text>
-    <circle class="stop" cx="80" cy="430" r="18"/><text x="112" y="436">Answer</text>
-    <circle class="train" r="11" style="offset-path:path('M80 30V350H50q-28 0-28-28V298q0-28 28-28H80V430')"/>
-  </svg>
-  <div class="story">
-    <div><h3>Problem</h3><p>People needed answers from a database without writing SQL, and personal data had to stay out of every prompt.</p></div>
-    <div><h3>What I built</h3><p>A LangGraph agent that routes each question, generates SQL, runs it and corrects its own mistakes. It is served with FastAPI on Databricks Apps.</p></div>
-    <div><h3>Result</h3><p>It handles up to 3 queries per request and remembers the last 5 turns. Microsoft Presidio masks personal data before every LLM call.</p></div>
-  </div>
-</article>
-
-<article class="band project" id="process">
-  <header>
-    <div>
-      <h2>Process transformation tool</h2>
-      <p class="kind">Internal GenAI product. Tiger Analytics.</p>
-    </div>
-    <div class="result">
-      <p class="figure">~30%</p>
-      <p>lower LLM costs from caching, measured over one month</p>
-    </div>
-  </header>
-  <svg class="map wide" viewBox="0 0 1200 330" role="img" aria-label="Route: operating procedure, content hash check, LLM structured output, process map, remove bottlenecks, map automation, optimizer, redesigned process. Repeated content skips the LLM through the cache. Evaluation and observability run alongside.">
-    <path class="alt" d="M208 180V110q0-40 40-40H484q40 0 40 40V180"/>
-    <path d="M-600 180H1150"/>
-    <path class="watch" d="M50 296H760"/>
-    <g class="mid">
-      <circle class="stop" cx="50" cy="180" r="16"/><text x="50" y="228">Operating</text><text x="50" y="252">procedure</text>
-      <circle class="stop" cx="208" cy="180" r="16"/><text x="208" y="228">Content hash</text><text class="sub" x="208" y="252">Seen before?</text>
-      <circle class="stop" cx="366" cy="180" r="16"/><text x="366" y="228">LLM</text><text class="sub" x="366" y="252">Structured output</text>
-      <circle class="stop" cx="524" cy="180" r="16"/><text x="524" y="228">Process map</text>
-      <circle class="stop" cx="682" cy="180" r="16"/><text x="682" y="228">Remove</text><text x="682" y="252">bottlenecks</text>
-      <circle class="stop" cx="840" cy="180" r="16"/><text x="840" y="228">Map</text><text x="840" y="252">automation</text>
-      <circle class="stop" cx="998" cy="180" r="16"/><text x="998" y="228">Optimizer</text>
-      <circle class="stop" cx="1150" cy="180" r="22"/><text x="1150" y="228">Redesigned</text><text x="1150" y="252">process</text>
-      <text x="366" y="46">Cached: skip the LLM</text>
-    </g>
-    <text x="780" y="302">LLM evaluation and observability</text>
-    <circle class="train" r="13" style="offset-path:path('M-100 180H208V110q0-40 40-40H484q40 0 40 40V180H1150')"/>
-  </svg>
-  <svg class="map tall" viewBox="0 0 335 640" role="img" aria-label="Route: operating procedure, content hash check, LLM structured output, process map, remove bottlenecks, map automation, optimizer, redesigned process. Repeated content skips the LLM through the cache. Evaluation and observability run alongside.">
-    <path class="alt" d="M80 106H50q-28 0-28 28V230q0 28 28 28H80"/>
-    <path d="M80 30V562"/>
-    <circle class="stop" cx="80" cy="30" r="14"/><text x="112" y="36">Operating procedure</text>
-    <circle class="stop" cx="80" cy="106" r="14"/><text x="112" y="106">Content hash</text><text class="sub" x="112" y="128">Seen before? Skip the LLM</text>
-    <circle class="stop" cx="80" cy="182" r="14"/><text x="112" y="182">LLM</text><text class="sub" x="112" y="204">Structured output</text>
-    <circle class="stop" cx="80" cy="258" r="14"/><text x="112" y="264">Process map</text>
-    <circle class="stop" cx="80" cy="334" r="14"/><text x="112" y="340">Remove bottlenecks</text>
-    <circle class="stop" cx="80" cy="410" r="14"/><text x="112" y="416">Map automation</text>
-    <circle class="stop" cx="80" cy="486" r="14"/><text x="112" y="492">Optimizer</text>
-    <circle class="stop" cx="80" cy="562" r="18"/><text x="112" y="568">Redesigned process</text>
-    <path class="watch" d="M22 622H96"/><text class="sub" x="112" y="628">Evaluation and observability</text>
-    <circle class="train" r="11" style="offset-path:path('M80 30V106H50q-28 0-28 28V230q0 28 28 28H80V562')"/>
-  </svg>
-  <div class="story">
-    <div><h3>Problem</h3><p>Operating procedures are long documents. Before a process can be improved, someone has to turn the text into a map of its steps.</p></div>
-    <div><h3>What I built</h3><p>A pipeline that uses LLM structured outputs to draw the process map, then redesigns it in 3 stages: bottleneck removal, automation mapping and an optimizer.</p></div>
-    <div><h3>Result</h3><p>Content-hash caching reuses earlier results, which cut LLM costs by about 30%. I also set up the LLM evaluation and observability pipeline.</p></div>
-  </div>
-</article>
-
-<article class="band project" id="meeting">
-  <header>
-    <div>
-      <h2>Meeting discovery bot</h2>
-      <p class="kind">Tiger Analytics.</p>
-    </div>
-    <div class="result">
-      <p class="figure words">Used by internal teams</p>
-      <p>with fresh question ideas every 2 minutes of a call</p>
-    </div>
-  </header>
-  <svg class="map wide" viewBox="0 0 1200 360" role="img" aria-label="Route: the bot joins on schedule, then loops every 2 minutes through live captions, LLM and suggested questions. Stored data is encrypted.">
-    <path class="alt" d="M850 190a120 120 0 0 1-120 120H550a120 120 0 0 1-120-120"/>
-    <path d="M-600 190H430a120 120 0 0 1 120-120H730a120 120 0 0 1 120 120H1110"/>
-    <path class="alt" style="stroke-width:6" d="M648 294l-16 16 16 16"/>
-    <g class="mid">
-      <circle class="stop" cx="90" cy="190" r="16"/><text x="90" y="240">Join on schedule</text><text class="sub" x="90" y="264">APScheduler</text>
-      <circle class="stop" cx="640" cy="70" r="16"/><text x="640" y="34">LLM</text>
-      <circle class="stop" cx="1110" cy="190" r="22"/><text x="1110" y="240">Encrypted storage</text><text class="sub" x="1110" y="264">AES-256, Fernet</text>
-      <text class="big" x="640" y="272" style="font-size:30px">Every 2 minutes</text>
-    </g>
-    <circle class="stop" cx="430" cy="190" r="16"/><text x="462" y="196">Live captions</text>
-    <circle class="stop" cx="850" cy="190" r="16"/><text x="818" y="185" text-anchor="end">Suggested</text><text x="818" y="209" text-anchor="end">questions</text>
-    <circle class="train" r="13" style="offset-path:path('M-100 190H430a120 120 0 0 1 120-120H730a120 120 0 0 1 120 120a120 120 0 0 1-120 120H550a120 120 0 0 1-120-120a120 120 0 0 1 120-120H730a120 120 0 0 1 120 120H1110')"/>
-  </svg>
-  <svg class="map tall" viewBox="0 0 335 385" role="img" aria-label="Route: the bot joins on schedule, then loops every 2 minutes through live captions, LLM and suggested questions. Stored data is encrypted.">
-    <path class="alt" d="M80 270H50q-28 0-28-28V138q0-28 28-28H80"/>
-    <path d="M80 30V350"/>
-    <circle class="stop" cx="80" cy="30" r="14"/><text x="112" y="30">Join on schedule</text><text class="sub" x="112" y="52">APScheduler</text>
-    <circle class="stop" cx="80" cy="110" r="14"/><text x="112" y="116">Live captions</text>
-    <circle class="stop" cx="80" cy="190" r="14"/><text x="112" y="196">LLM</text>
-    <circle class="stop" cx="80" cy="270" r="14"/><text x="112" y="270">Suggested questions</text><text class="sub" x="112" y="292">Loops every 2 minutes</text>
-    <circle class="stop" cx="80" cy="350" r="18"/><text x="112" y="350">Encrypted storage</text><text class="sub" x="112" y="372">AES-256, Fernet</text>
-    <circle class="train" r="11" style="offset-path:path('M80 30V270H50q-28 0-28-28V138q0-28 28-28H80V350')"/>
-  </svg>
-  <div class="story">
-    <div><h3>Problem</h3><p>In a discovery call, it is hard to listen closely and think of the next good question at the same time.</p></div>
-    <div><h3>What I built</h3><p>A bot that reads live captions every 2 minutes and suggests questions with an LLM. APScheduler handles joining, so nobody has to start it.</p></div>
-    <div><h3>Result</h3><p>Internal teams use it. It is deployed on GCP, and stored data is encrypted with AES-256 and Fernet.</p></div>
-  </div>
-</article>
-
-<section class="band job" id="experience">
-  <div>
-    <h2>Earlier experience</h2>
-    <p>Machine Learning Intern, Aegion Dynamics (remote)<br>Feb 2025 to Oct 2025</p>
-  </div>
-  <ul>
-    <li><b>+25%</b><span>accuracy from a GPT-4 / Azure OpenAI RAG document classifier, with processing time down 40%</span></li>
-    <li><b>6 / 18</b><span>themes and sub-themes tagged across documents by a Streamlit app on Azure</span></li>
-    <li><b>0.83</b><span>Dice score for crop segmentation on Sentinel-2 imagery, using U-Net and Random Forest</span></li>
+<section id="experience">
+  <h2>Experience and education</h2>
+  <ul class="rows">
+    <li><p class="when">Nov 2025 to present</p><div>
+      <h3>AI Engineer, Tiger Analytics</h3>
+      <p>Built the three systems above. Demoed to leadership and at a company-wide event, mentored a new joiner and onboarded a senior engineer.</p></div></li>
+    <li><p class="when">Feb 2025 to Oct 2025</p><div>
+      <h3>Machine Learning Intern, Aegion Dynamics (remote)</h3>
+      <ul class="points">
+        <li>GPT-4 / Azure OpenAI RAG document classifier: <mark>accuracy up 25%</mark>, <mark>processing time down 40%</mark>.</li>
+        <li>Streamlit app on Azure that tags documents across 6 themes and 18 sub-themes.</li>
+        <li>U-Net and Random Forest crop segmentation on Sentinel-2 imagery: <mark>0.83 Dice score</mark>.</li>
+      </ul></div></li>
+    <li><p class="when">2022 to 2025</p><div>
+      <h3>Event organiser, AMCFOSS</h3>
+      <p>Led 10 AI/ML events, grew attendance 40% and coached 15+ members.</p></div></li>
+    <li><p class="when">Oct 2021 to May 2025</p><div>
+      <h3>B.Tech, Computer Science and Engineering (Artificial Intelligence)</h3>
+      <p>Amrita Vishwa Vidyapeetham, Chennai. GPA 8.54/10.</p></div></li>
   </ul>
 </section>
 
-<section class="band papers" id="publications">
-  <h2>Four IEEE publications</h2>
-  <ol>
-    <li><h3><a href="https://doi.org/10.1109/RMKMATE64874.2025.11042799">Enhancing Breast Cancer Diagnosis with Deep Learning-Based Image Classification</a></h3><p>RMKMATE 2025, first author. 97% accuracy on 69,390+ samples.</p></li>
-    <li><h3><a href="https://doi.org/10.1109/InCoWoCo64194.2024.10863372">Enhancing EEG Analysis for Rapid Brain Activities Detection in Patients</a></h3><p>InCoWoCo 2024. 92.6% accuracy with CNN-LSTM on 11,000+ spectrograms. <a href="https://github.com/l-kaif-l/EEG_classification">See the code</a></p></li>
-    <li><h3><a href="https://ieeexplore.ieee.org/document/10625537">Sentiment-Driven Predictive Models for Nifty 50 Stock Market Fluctuations</a></h3><p>ICITEICS 2024.</p></li>
-    <li><h3><a href="https://doi.org/10.1109/ICCCNT56998.2023.10306700">Generalized Deep-learning Models to Classify Allen Telescope Data</a></h3><p>ICCCNT 2023.</p></li>
-  </ol>
-</section>
-
-<section class="band skills" id="skills">
+<section id="skills">
   <h2>Skills</h2>
-  <dl>
-    <div style="--line:var(--blue)"><dt>GenAI</dt><dd>LLMs, AI agents, LangGraph, LangChain, RAG, structured outputs, prompt engineering, LLM evaluation, Text-to-SQL, OpenAI / Azure OpenAI, Gemini</dd></div>
-    <div style="--line:var(--coral)"><dt>Backend</dt><dd>Python, FastAPI, REST APIs, SQL, PostgreSQL, async, caching, pytest, Java</dd></div>
-    <div style="--line:var(--teal)"><dt>Cloud and MLOps</dt><dd>GCP, Databricks, Azure, Docker, Kubernetes, CI/CD, Git, Linux</dd></div>
-    <div style="--line:var(--yellow)"><dt>ML</dt><dd>PyTorch, TensorFlow, Scikit-learn, NLP, computer vision</dd></div>
+  <dl class="rows">
+    <div><dt>GenAI</dt><dd>LLMs, AI agents, LangGraph, LangChain, RAG, structured outputs, prompt engineering, LLM evaluation, Text-to-SQL, OpenAI / Azure OpenAI, Gemini</dd></div>
+    <div><dt>Backend</dt><dd>Python, FastAPI, REST APIs, SQL, PostgreSQL, async, caching, pytest, Java</dd></div>
+    <div><dt>Cloud and MLOps</dt><dd>GCP, Databricks, Azure, Docker, Kubernetes, CI/CD, Git, Linux</dd></div>
+    <div><dt>ML</dt><dd>PyTorch, TensorFlow, Scikit-learn, NLP, computer vision</dd></div>
   </dl>
 </section>
 
-<section class="band people">
-  <div>
-    <h2>Leadership</h2>
-    <p><strong>Tiger Analytics.</strong> Demoed to leadership and at a company-wide event, mentored a new joiner and onboarded a senior engineer.</p>
-    <p><strong>AMCFOSS event organiser, 2022 to 2025.</strong> Led 10 AI/ML events, grew attendance 40% and coached 15+ members.</p>
-  </div>
-  <div>
-    <h2>Education</h2>
-    <p><strong>B.Tech, Computer Science and Engineering (Artificial Intelligence).</strong> Amrita Vishwa Vidyapeetham, Chennai.</p>
-    <p>Oct 2021 to May 2025. GPA 8.54/10.</p>
-  </div>
+<section id="publications">
+  <h2>Four IEEE publications</h2>
+  <ul class="rows">
+    <li><p class="when">RMKMATE 2025</p><div>
+      <h3><a href="https://doi.org/10.1109/RMKMATE64874.2025.11042799">Enhancing Breast Cancer Diagnosis with Deep Learning-Based Image Classification</a></h3>
+      <p>First author. <mark>97% accuracy</mark> on 69,390+ samples.</p></div></li>
+    <li><p class="when">InCoWoCo 2024</p><div>
+      <h3><a href="https://doi.org/10.1109/InCoWoCo64194.2024.10863372">Enhancing EEG Analysis for Rapid Brain Activities Detection in Patients</a></h3>
+      <p><mark>92.6% accuracy</mark> with CNN-LSTM on 11,000+ spectrograms. <a href="https://github.com/l-kaif-l/EEG_classification">Code on GitHub</a></p></div></li>
+    <li><p class="when">ICITEICS 2024</p><div>
+      <h3><a href="https://ieeexplore.ieee.org/document/10625537">Sentiment-Driven Predictive Models for Nifty 50 Stock Market Fluctuations</a></h3></div></li>
+    <li><p class="when">ICCCNT 2023</p><div>
+      <h3><a href="https://doi.org/10.1109/ICCCNT56998.2023.10306700">Generalized Deep-learning Models to Classify Allen Telescope Data</a></h3></div></li>
+  </ul>
+</section>
+
+<section id="contact">
+  <h2>Get in touch</h2>
+  <p class="address"><a href="mailto:kaifahmed1052004@gmail.com">kaifahmed1052004@gmail.com</a> <button type="button" data-copy="kaifahmed1052004@gmail.com" aria-label="Copy email address" hidden>Copy</button></p>
+  <p class="also"><a href="Kaif_Ahmed_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a> <a href="https://www.linkedin.com/in/kaif-ahmed-r">LinkedIn</a> <a href="https://github.com/l-kaif-l">GitHub</a> <a href="https://leetcode.com/u/kaifahmed1052004">LeetCode</a></p>
+  <details>
+    <summary>Send a message from this page instead</summary>
+    <form action="https://formspree.io/f/xrbekzwy" method="post">
+      <label for="name">Name<input id="name" name="name" autocomplete="name" required></label>
+      <label for="email">Email<input id="email" name="email" type="email" autocomplete="email" required></label>
+      <label for="message">Message<textarea id="message" name="message" rows="4" required></textarea></label>
+      <button class="button">Send message</button>
+    </form>
+  </details>
 </section>
 </main>
+<p class="quiet" role="status" id="status"></p>
 
-<footer class="band contact" id="contact">
-  <div>
-    <h2>Get in touch</h2>
-    <a class="mail" href="mailto:kaifahmed1052004@gmail.com">kaifahmed1052004@gmail.com</a>
-    <div class="links">
-      <a href="Kaif_Ahmed_Resume.pdf">Resume (PDF)</a>
-      <a href="https://www.linkedin.com/in/kaif-ahmed-r">LinkedIn</a>
-      <a href="https://github.com/l-kaif-l">GitHub</a>
-      <a href="https://leetcode.com/u/kaifahmed1052004">LeetCode</a>
-    </div>
-  </div>
-  <form action="https://formspree.io/f/xrbekzwy" method="post">
-    <label for="name">Name<input id="name" name="name" autocomplete="name" required></label>
-    <label for="email">Email<input id="email" name="email" type="email" autocomplete="email" required></label>
-    <label for="message">Message<textarea id="message" name="message" rows="4" required></textarea></label>
-    <button class="button">Send message</button>
-  </form>
-</footer>
+<script>
+{
+  // Copy buttons show up only where they can work.
+  if (navigator.clipboard) for (const button of document.querySelectorAll("[data-copy]")) {
+    button.hidden = false;
+    button.addEventListener("click", async () => {
+      await navigator.clipboard.writeText(button.dataset.copy);
+      button.textContent = "Copied";
+      document.getElementById("status").textContent = "Email address copied";
+      setTimeout(() => { button.textContent = "Copy"; document.getElementById("status").textContent = ""; }, 2500);
+    });
+  }
+
+  // Mark the section being read in the side menu.
+  const links = [...document.querySelectorAll(".sections a")];
+  const parts = links.map(link => document.querySelector(link.hash));
+  const mark = () => {
+    let now = parts.findLastIndex(part => part.getBoundingClientRect().top < innerHeight * .4);
+    if (innerHeight + scrollY > document.documentElement.scrollHeight - 4) now = parts.length - 1;
+    links.forEach((link, i) => i === Math.max(now, 0) ? link.setAttribute("aria-current", "true") : link.removeAttribute("aria-current"));
+  };
+  if (parts.findLastIndex) { addEventListener("scroll", mark, { passive: true }); addEventListener("resize", mark); mark(); }
+}
+</script>
 </body>
 </html>
